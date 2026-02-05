@@ -26,9 +26,11 @@
 
 ### Step 1: 学术配置验证 🔬
 
-**读取学术相关配置：**
+**读取学术相关配置（按优先级）：**
 ```bash
-~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+~/.config/metaso-search/config.yaml  # 推荐
+./.metaso-search/config.yaml         # 项目级
+export METASO_API_KEY="xxx"           # 环境变量
 ```
 
 **学术模式特定配置：**

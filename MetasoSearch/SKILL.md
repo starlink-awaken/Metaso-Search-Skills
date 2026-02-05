@@ -5,10 +5,26 @@ description: 秘塔AI搜索集成 - 中文智能搜索、学术搜索、思维�
 
 ## Customization
 
-**Before executing, check for user customizations at:**
-`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/`
+**Before executing, check for user customizations in the following order:**
 
-If this directory exists, load and apply any PREFERENCES.md, configurations, or resources found there.
+1. **Environment variables** (highest priority):
+   - `METASO_API_KEY` - API密钥
+   - `METASO_CONFIG_PATH` - 自定义配置文件路径
+
+2. **Project-level configuration**:
+   - `./.metaso-search/config.yaml`
+   - `./.metaso`
+
+3. **User configuration** (recommended):
+   - `~/.config/metaso-search/config.yaml`
+
+4. **Traditional Unix style**:
+   - `~/.metasorc`
+
+5. **PAI compatibility path** (deprecated, still supported):
+   - `~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md`
+
+Load the first available configuration and apply settings. For migration from old format, see [ConfigMigration.md](ConfigMigration.md).
 
 ## 🚨 MANDATORY: Voice Notification (REQUIRED BEFORE ANY ACTION)
 
@@ -53,7 +69,9 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 **配置API密钥：**
 1. 访问 https://metaso.cn/search-api/api-keys
 2. 创建API密钥
-3. 配置到：`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md`
+3. 配置到：`~/.config/metaso-search/config.yaml`（推荐）
+   - 或设置环境变量：`export METASO_API_KEY="mk-xxxxx"`
+   - 详见：[Configuration.md](Configuration.md) | [ConfigMigration.md](ConfigMigration.md)
 
 **搜索模式对比：**
 | 模式 | 适用场景 | 输出特点 | 耗时 |

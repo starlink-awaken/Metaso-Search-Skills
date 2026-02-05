@@ -1,0 +1,69 @@
+# MetasoSearch 配置文件模板
+# 复制此文件到：~/.config/metaso-search/config.yaml
+# 文档：https://github.com/xiamingxing/Metaso-Search-Skills
+
+# ============================================
+# API 配置（必填）
+# ============================================
+api:
+  # 秘塔AI搜索API密钥
+  # 获取方式：访问 https://metaso.cn/search-api/api-keys
+  # 环境变量覆盖：export METASO_API_KEY="mk-xxxxx"
+  key: "your-api-key-here"
+
+# ============================================
+# 搜索偏好
+# ============================================
+search:
+  # 默认搜索模式
+  # 可选值：simple（简洁）| deep（深入）| research（研究）
+  mode: deep
+
+  # 搜索语言
+  # 可选值：zh-CN（中文）| en-US（英文）
+  language: zh-CN
+
+  # API请求超时时间（秒）
+  timeout: 30
+
+  # 研究模式最大等待时间（秒）
+  research_timeout: 120
+
+# ============================================
+# 功能开关
+# ============================================
+features:
+  # 是否自动生成思维导图（仅在research模式有效）
+  generate_mindmap: true
+
+  # 是否显示来源链接
+  show_sources: true
+
+  # 是否显示时间线（research模式）
+  show_timeline: true
+
+  # 是否显示相关事件（research模式）
+  show_related_events: true
+
+  # 是否显示相关人物（research模式）
+  show_related_people: true
+
+# ============================================
+# 学术搜索设置（可选）
+# ============================================
+academic:
+  # 引用格式风格
+  # 可选值：APA | MLA | Chicago | IEEE | GB/T 7714
+  citation_style: APA
+
+  # 是否包含预印本（arXiv等）
+  include_preprints: true
+
+# ============================================
+# 说明
+# ============================================
+# 1. 将 your-api-key-here 替换为你的实际API密钥
+# 2. 创建目录：mkdir -p ~/.config/metaso-search
+# 3. 保存配置：cp config.template.yaml ~/.config/metaso-search/config.yaml
+# 4. 或者使用环境变量：export METASO_API_KEY="mk-xxxxx"
+# 5. 配置优先级：环境变量 > 项目配置 > 用户配置

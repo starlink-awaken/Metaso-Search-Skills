@@ -24,9 +24,11 @@
 
 ### Step 1: 检查配置 🔧
 
-**读取配置文件：**
+**读取配置文件（按优先级）：**
 ```bash
-~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+~/.config/metaso-search/config.yaml  # 推荐
+./.metaso-search/config.yaml         # 项目级
+export METASO_API_KEY="xxx"           # 环境变量
 ```
 
 **验证项：**
@@ -42,7 +44,8 @@
 请按以下步骤配置：
 1. 访问 https://metaso.cn/search-api/api-keys
 2. 创建API密钥
-3. 配置到：~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+3. 配置到：~/.config/metaso-search/config.yaml（推荐）
+   或设置环境变量：export METASO_API_KEY="your-key"
 
 参考：`SkillSearch('metasosearch configuration')`
 
@@ -276,7 +279,8 @@ curl -X POST "https://metaso.cn/api/search" \
 请按以下步骤配置：
 1. 访问 https://metaso.cn/search-api/api-keys
 2. 创建API密钥
-3. 配置到：~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+3. 配置到：~/.config/metaso-search/config.yaml（推荐）
+   或设置环境变量：export METASO_API_KEY="your-key"
 
 详细配置指南：`SkillSearch('metasosearch configuration')`
 ```

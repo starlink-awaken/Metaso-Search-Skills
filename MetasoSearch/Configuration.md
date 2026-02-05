@@ -43,52 +43,63 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ### 步骤3: 配置到Claude Code
 
-**创建配置目录：**
+**方式A: 使用配置文件（推荐）**
+
 ```bash
-mkdir -p ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch
+# 创建配置目录
+mkdir -p ~/.config/metaso-search
+
+# 复制配置模板
+cp config.template.yaml ~/.config/metaso-search/config.yaml
+
+# 编辑配置
+nano ~/.config/metaso-search/config.yaml
 ```
 
-**创建配置文件：**
-```bash
-nano ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
-```
-
-**配置文件内容：**
-```markdown
+**配置文件内容（YAML格式）：**
+```yaml
 # MetasoSearch API Configuration
 
-## API Credentials
+api:
+  key: "your-api-key-here"
 
-metaso_api_key: "your-api-key-here"
+search:
+  mode: deep  # simple | deep | research
+  language: zh-CN  # zh-CN | en-US
 
-## Search Preferences
-
-# 默认搜索模式: simple | deep | research
-metaso_search_mode: "deep"
-
-# 语言设置: zh-CN | en-US
-metaso_language: "zh-CN"
-
-# 是否自动生成思维导图 (仅在research模式有效)
-metaso_generate_mindmap: true
-
-# 结果格式化选项
-metaso_show_sources: true
-metaso_show_timeline: true
-metaso_show_related_events: true
+features:
+  generate_mindmap: true
+  show_sources: true
+  show_timeline: true
+  show_related_events: true
 ```
 
-**配置说明：**
+**方式B: 使用环境变量（快速测试）**
+
+```bash
+# 添加到 ~/.zshrc 或 ~/.bashrc
+export METASO_API_KEY="your-api-key-here"
+```
+
+**配置说明（新格式）：**
 
 | 配置项 | 说明 | 可选值 | 默认值 |
 |--------|------|--------|--------|
-| `metaso_api_key` | API密钥 | 密钥字符串 | 必填 |
-| `metaso_search_mode` | 默认搜索模式 | simple/deep/research | deep |
-| `metaso_language` | 搜索语言 | zh-CN/en-US | zh-CN |
-| `metaso_generate_mindmap` | 生成思维导图 | true/false | true |
-| `metaso_show_sources` | 显示来源 | true/false | true |
-| `metaso_show_timeline` | 显示时间线 | true/false | true |
-| `metaso_show_related_events` | 显示相关事件 | true/false | true |
+| `api.key` | API密钥 | 密钥字符串 | 必填 |
+| `search.mode` | 默认搜索模式 | simple/deep/research | deep |
+| `search.language` | 搜索语言 | zh-CN/en-US | zh-CN |
+| `features.generate_mindmap` | 生成思维导图 | true/false | true |
+| `features.show_sources` | 显示来源 | true/false | true |
+| `features.show_timeline` | 显示时间线 | true/false | true |
+| `search.timeout` | API超时时间（秒） | 10-120 | 30 |
+| `search.research_timeout` | 研究模式超时（秒） | 60-300 | 120 |
+
+**配置优先级：**
+1. 环境变量 `METASO_API_KEY`、`METASO_CONFIG_PATH`
+2. 项目配置 `./.metaso-search/config.yaml`
+3. 用户配置 `~/.config/metaso-search/config.yaml`（推荐）
+4. 传统风格 `~/.metasorc`
+5. PAI兼容路径（已弃用，但仍支持）
 
 ## 验证配置
 
@@ -137,8 +148,13 @@ curl -X POST "https://metaso.cn/api/search" \
 
 **预防措施：**
 - 不要在公开场合展示密钥
-- 将PREFERENCES.md添加到.gitignore
+- 将 config.yaml 添加到 .gitignore
 - 定期更换密钥（建议每3个月）
+
+**配置文件位置变更（v2.0）：**
+- ✅ **新路径（推荐）：** `~/.config/metaso-search/config.yaml`
+- ⚠️ **旧路径（已弃用）：** `~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md`
+- 📖 **迁移指南：** [ConfigMigration.md](ConfigMigration.md)
 
 ### Q2: 免费额度用完怎么办？
 
@@ -234,16 +250,20 @@ metaso_cache_ttl: 3600  # 缓存1小时
 
 ### 错误1: "未检测到秘塔API密钥配置"
 
-**原因：** PREFERENCES.md文件不存在或路径错误
+**原因：** 配置文件不存在或路径错误
 
 **解决：**
 ```bash
-# 检查文件是否存在
-ls -la ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+# 检查新配置文件是否存在
+ls -la ~/.config/metaso-search/config.yaml
 
-# 如果不存在，重新创建
-mkdir -p ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch
-nano ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+# 如果不存在，创建新配置
+mkdir -p ~/.config/metaso-search
+cp config.template.yaml ~/.config/metaso-search/config.yaml
+nano ~/.config/metaso-search/config.yaml
+
+# 或者使用环境变量（快速测试）
+export METASO_API_KEY="your-api-key-here"
 ```
 
 ### 错误2: "API密钥无效或已过期"
@@ -275,48 +295,19 @@ nano ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
 
 ## 配置文件模板
 
-**完整配置模板：**
+**YAML格式模板（推荐）：**
 
-```markdown
-# MetasoSearch API Configuration
-# 文档：https://github.com/your-repo/MetasoSearch
+参见项目根目录的 `config.template.yaml` 文件。
 
-## 必填配置
-
-metaso_api_key: "your-api-key-here"
-
-## 可选配置
-
-# 搜索模式
-metaso_search_mode: "deep"  # simple | deep | research
-
-# 语言设置
-metaso_language: "zh-CN"  # zh-CN | en-US
-
-# 功能开关
-metaso_generate_mindmap: true
-metaso_show_sources: true
-metaso_show_timeline: true
-metaso_show_related_events: true
-
-# 性能设置
-metaso_timeout: 30
-metaso_research_timeout: 120
-
-## 高级配置（可选）
-
-# 多密钥轮询
-# metaso_api_keys:
-#   - "sk-key1"
-#   - "sk-key2"
-# metaso_use_key_rotation: true
-
-# 缓存设置（开发中）
-# metaso_enable_cache: true
-# metaso_cache_ttl: 3600
+**快速复制：**
+```bash
+cp config.template.yaml ~/.config/metaso-search/config.yaml
+nano ~/.config/metaso-search/config.yaml  # 编辑填入API密钥
 ```
 
-**复制此模板并替换 `your-api-key-here` 为你的实际API密钥**
+**Markdown格式（已弃用，向后兼容）：**
+
+如果仍在使用旧格式，建议迁移到YAML。详见：[ConfigMigration.md](ConfigMigration.md)
 
 ---
 

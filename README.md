@@ -98,24 +98,37 @@ ln -s $(pwd)/MetasoSearch ~/.claude/skills/MetasoSearch
 
 #### 3. 配置API密钥
 
-**创建配置目录：**
-```bash
-mkdir -p ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch
-```
+**方式A: 使用配置文件（推荐）**
 
-**创建配置文件：**
 ```bash
-nano ~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+# 1. 创建配置目录
+mkdir -p ~/.config/metaso-search
+
+# 2. 复制配置模板
+cp config.template.yaml ~/.config/metaso-search/config.yaml
+
+# 3. 编辑配置，填入API密钥
+nano ~/.config/metaso-search/config.yaml
 ```
 
 **配置内容：**
-```markdown
-# MetasoSearch API Configuration
+```yaml
+api:
+  key: "sk-your-api-key-here"
 
-metaso_api_key: "sk-your-api-key-here"
-metaso_search_mode: "deep"
-metaso_language: "zh-CN"
+search:
+  mode: deep
+  language: zh-CN
 ```
+
+**方式B: 使用环境变量（快速）**
+
+```bash
+# 添加到 ~/.zshrc 或 ~/.bashrc
+export METASO_API_KEY="sk-your-api-key-here"
+```
+
+**配置优先级：** 环境变量 > 项目配置 > 用户配置（~/.config/metaso-search/config.yaml）
 
 #### 4. 验证安装
 
@@ -140,10 +153,12 @@ User: "秘塔搜索 什么是区块链"
 
 ### 完整配置选项
 
-创建/编辑配置文件：
+**主配置文件：**
 ```bash
-~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/MetasoSearch/PREFERENCES.md
+~/.config/metaso-search/config.yaml
 ```
+
+**详细配置指南：** 参见 [MetasoSearch/Configuration.md](MetasoSearch/Configuration.md)
 
 **完整配置模板：**
 

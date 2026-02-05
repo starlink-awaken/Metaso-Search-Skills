@@ -1,0 +1,59 @@
+# Claude Code Skill - MetasoSearch
+# Git Ignore File
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+*.cache
+
+# Build and Dist
+dist/
+build/
+*.min.js
+*.min.css
+
+# Node Modules (if added later)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# API Keys and Secrets (IMPORTANT!)
+**/PREFERENCES.md
+**/API_KEYS.md
+**/secrets.md
+**/*.key
+**/*.pem
+
+# Test Coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.bak
+*.backup
+OLD/
